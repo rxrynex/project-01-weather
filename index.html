@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17233c" />
+  <meta name="description" content="Weather App — погода и прогноз на 5 дней для любого города." />
+  <title>Weather App — Погода</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body class="weather-clear">
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Weather App, главная">
+        <span class="brand-icon">◉</span>
+        <span>weather<span class="brand-accent">.</span></span>
+      </a>
+      <span class="live-label"><span class="live-dot"></span> Погода сейчас</span>
+    </header>
+
+    <section class="search-section">
+      <p class="eyebrow">ПОГОДА ВАШЕГО ГОРОДА</p>
+      <h1>Погода меняется.<br /><span>Будь готов.</span></h1>
+      <p class="subtitle">Узнай, что происходит за окном.</p>
+
+      <form id="search-form" class="search-form">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="city-input" type="search" placeholder="Введите название города..."
+          aria-label="Название города" autocomplete="off" required />
+        <button type="submit" id="search-button">Найти <span>→</span></button>
+      </form>
+
+      <div class="quick-cities" aria-label="Популярные города">
+        <span>Популярное:</span>
+        <button type="button" class="city-chip" data-city="Bishkek">Бишкек</button>
+        <button type="button" class="city-chip" data-city="London">Лондон</button>
+        <button type="button" class="city-chip" data-city="Tokyo">Токио</button>
+        <button type="button" class="city-chip" data-city="Dubai">Дубай</button>
+      </div>
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="weather-content" class="weather-content" aria-live="polite">
+      <article class="current-card glass">
+        <div class="current-main">
+          <div>
+            <p class="card-label">ТЕКУЩАЯ ПОГОДА</p>
+            <h2 id="city-name">Бишкек</h2>
+            <p id="current-date" class="muted">Загрузка даты...</p>
+            <div class="temperature-row">
+              <span id="current-temp" class="temperature">--°</span>
+              <div class="condition-block">
+                <span id="weather-icon" class="weather-icon" aria-hidden="true">☀️</span>
+                <span id="weather-description">Загрузка...</span>
+              </div>
+            </div>
+            <p id="feels-like" class="feels-like">Ощущается как --°</p>
+          </div>
+        </div>
+
+        <div class="weather-divider"></div>
+
+        <div class="details-grid">
+          <div class="detail-item">
+            <span class="detail-icon" aria-hidden="true">💧</span>
+            <div><span class="detail-label">Влажность</span><strong id="humidity">--%</strong></div>
+          </div>
+          <div class="detail-item">
+            <span class="detail-icon" aria-hidden="true">🌬️</span>
+            <div><span class="detail-label">Ветер</span><strong id="wind">-- м/с</strong></div>
+          </div>
+          <div class="detail-item">
+            <span class="detail-icon" aria-hidden="true">🌡️</span>
+            <div><span class="detail-label">Давление</span><strong id="pressure">-- гПа</strong></div>
+          </div>
+          <div class="detail-item">
+            <span class="detail-icon" aria-hidden="true">☁️</span>
+            <div><span class="detail-label">Облачность</span><strong id="clouds">--%</strong></div>
+          </div>
+        </div>
+      </article>
+
+      <section class="forecast-section">
+        <div class="section-heading">
+          <div>
+            <p class="card-label">ПЛАНИРУЙ СВОЙ ДЕНЬ</p>
+            <h2>Прогноз на 5 дней</h2>
+          </div>
+          <span class="forecast-badge">5 дней</span>
+        </div>
+        <div id="forecast-list" class="forecast-list">
+          <div class="forecast-loading">Загрузка прогноза...</div>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <span>Weather<span class="brand-accent">.</span></span>
+        <span id="data-source">Демонстрационные данные</span>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
